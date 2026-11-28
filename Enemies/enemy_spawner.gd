@@ -1,11 +1,13 @@
 extends Node
 
 @export var Player : RigidBody3D
+@export var TimeCounter : Node
 
 var timer = 0
 var EnemyCount = 0
-var enemySpawnTime = 5
+var enemySpawnTime = 25
 var basicEnemy 
+
 
 func _ready() -> void:
 	basicEnemy = preload("res://Enemies/basic_enemy.tscn")
@@ -14,7 +16,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	timer += delta
 	if(timer > enemySpawnTime):
-		var number = 5
+		var number = 5 + (int)(TimeCounter.time / 30)
 		if(EnemyCount < 50):
 			spawnEnemy(basicEnemy,number)
 		EnemyCount+=number
@@ -35,4 +37,12 @@ func spawnEnemy(enemy,count : int) -> void:
 		randomPosition.y = Player.position.y + 1
 		add_child(obj)
 		obj.global_position = randomPosition
+		
+		# TimeCounter.time ' a göre hız , hasar ve can arttırılacak
+		# 0-5 dk arası az
+		#5-10 dk arası daha fazla
+		# ve 10-30 dk arası daha da fazla
+		# 30 dan sonra gittikçe daha da artarak  , her dakika artış değeri değişecek 
+		obj.setHealth(obj.startHealth*maxf(1,TimeCounter.time/10)) 
+		
 	pass

@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://buw5pawcowcek"]
+
+[ext_resource type="PackedScene" uid="uid://dokf43xymixx1" path="res://OtherAssets/MedievalTown/house.tscn" id="1_nbboc"]
+[ext_resource type="PackedScene" uid="uid://cx6c3hoschjqx" path="res://OtherAssets/MedievalTown/house_3.tscn" id="2_1ite0"]
+[ext_resource type="PackedScene" uid="uid://b7wcv8q7tsi2m" path="res://OtherAssets/MedievalTown/bigtree.tscn" id="3_sfgsk"]
+[ext_resource type="PackedScene" uid="uid://ci0olhto4fbiy" path="res://OtherAssets/MedievalTown/mill.tscn" id="4_xjfe1"]
+[ext_resource type="PackedScene" uid="uid://fys3buy230jq" path="res://OtherAssets/MedievalTown/tavern.tscn" id="5_qycsu"]
+[ext_resource type="PackedScene" uid="uid://difnaocsaqs72" path="res://OtherAssets/MedievalTown/tower.tscn" id="6_nwoaw"]
+[ext_resource type="PackedScene" uid="uid://brnckhep5jtlg" path="res://OtherAssets/MedievalTown/smalltree.tscn" id="7_1ite0"]
+
+[node name="Town1" type="Node3D" unique_id=257369706]
+
+[node name="House" parent="." unique_id=771197086 instance=ExtResource("1_nbboc")]
+transform = Transform3D(-0.9998617, 0, 0.016631454, 0, 1, 0, -0.016631454, 0, -0.9998617, 22.680773, 0, 33.791958)
+
+[node name="House2" parent="." unique_id=460687965 instance=ExtResource("1_nbboc")]
+transform = Transform3D(0.9402345, 0, 0.34052762, 0, 1, 0, -0.34052762, 0, 0.9402345, -3.5238304, 0, -23.951075)
+
+[node name="House3" parent="." unique_id=1071953286 instance=ExtResource("1_nbboc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.015327, 0, -22.643879)
+
+[node name="House4" parent="." unique_id=16164493 instance=ExtResource("2_1ite0")]
+transform = Transform3D(0.93531775, 0, -0.35380882, 0, 1, 0, 0.35380882, 0, 0.93531775, 43.048435, 1.9073486e-06, -16.189207)
+
+[node name="House5" parent="." unique_id=185536748 instance=ExtResource("2_1ite0")]
+transform = Transform3D(0.68242407, 0, 0.7309565, 0, 1, 0, -0.7309565, 0, 0.68242407, -16.978313, 0, -6.9404764)
+
+[node name="bigtree" parent="." unique_id=1735829751 instance=ExtResource("3_sfgsk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.519642, 0, -4.4513493)
+
+[node name="mill" parent="." unique_id=561201876 instance=ExtResource("4_xjfe1")]
+transform = Transform3D(0.040079184, 0, -0.9991965, 0, 1, 0, 0.9991965, 0, 0.040079184, 42.93263, 1.9073486e-06, 19.011982)
+
+[node name="tavern" parent="." unique_id=1638123237 instance=ExtResource("5_qycsu")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.27223, 0, 37.416073)
+
+[node name="tower" parent="." unique_id=665896712 instance=ExtResource("6_nwoaw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.673605, 0, 15.218441)
+
+[node name="tower2" parent="." unique_id=2109785749 instance=ExtResource("6_nwoaw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.24678, 0, 12.560043)
+
+[node name="smalltree" parent="." unique_id=5567780 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.663851, 0, -10.637256)
+
+[node name="smalltree2" parent="." unique_id=955849416 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7444782, 0, 10.975351)
+
+[node name="smalltree3" parent="." unique_id=877494468 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.852415, 0, -3.2036214)
+
+[node name="bigtree2" parent="." unique_id=1177379723 instance=ExtResource("3_sfgsk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.463011, 0, -4.7178807)
+
+[node name="bigtree3" parent="." unique_id=1525659578 instance=ExtResource("3_sfgsk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.024729, 0, 27.769861)
+
+[node name="smalltree4" parent="." unique_id=874007125 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.78752, 0, 22.125807)
+
+[node name="smalltree5" parent="." unique_id=739883777 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.95862, 0, -1.5517019)
+
+[node name="smalltree6" parent="." unique_id=858742835 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.985136, 0, -33.626457)
+
+[node name="smalltree7" parent="." unique_id=1794179007 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.089624, 0, -24.127928)
+
+[node name="smalltree8" parent="." unique_id=1479524115 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.27031, 0, -28.257727)
+
+[node name="smalltree9" parent="." unique_id=1505379675 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.052032, 0, 35.75414)
+
+[node name="smalltree10" parent="." unique_id=1509241360 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.304977, 0, 31.624334)
+
+[node name="smalltree11" parent="." unique_id=761897928 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.629463, 0, -2.7906399)
+
+[node name="smalltree12" parent="." unique_id=239465450 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.955673, 0, -12.977474)
+
+[node name="smalltree13" parent="." unique_id=963817287 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.810165, 0, 23.777723)
+
+[node name="smalltree14" parent="." unique_id=805444599 instance=ExtResource("7_1ite0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.637053, 0, 42.36181)

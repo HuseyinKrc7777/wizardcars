@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://b86apx8kr872l"]
+
+[ext_resource type="PackedScene" uid="uid://dsvwsnffvrwib" path="res://OtherAssets/MedievalTown/MedievalTown.blend" id="1_g10os"]
+[ext_resource type="Texture2D" uid="uid://b8fsvwqjnndsq" path="res://OtherAssets/MedievalTown/MedievalTownTexture.png" id="2_lfu6y"]
+[ext_resource type="PackedScene" uid="uid://dokf43xymixx1" path="res://OtherAssets/MedievalTown/house.tscn" id="3_0naef"]
+[ext_resource type="PackedScene" uid="uid://cx6c3hoschjqx" path="res://OtherAssets/MedievalTown/house_3.tscn" id="4_cc5av"]
+[ext_resource type="PackedScene" uid="uid://difnaocsaqs72" path="res://OtherAssets/MedievalTown/tower.tscn" id="5_bns0m"]
+[ext_resource type="PackedScene" uid="uid://fys3buy230jq" path="res://OtherAssets/MedievalTown/tavern.tscn" id="6_fscvl"]
+[ext_resource type="PackedScene" uid="uid://b7wcv8q7tsi2m" path="res://OtherAssets/MedievalTown/bigtree.tscn" id="7_8rhx4"]
+[ext_resource type="PackedScene" uid="uid://brnckhep5jtlg" path="res://OtherAssets/MedievalTown/smalltree.tscn" id="8_ijrdm"]
+[ext_resource type="PackedScene" uid="uid://ci0olhto4fbiy" path="res://OtherAssets/MedievalTown/mill.tscn" id="9_ks4cu"]
+[ext_resource type="PackedScene" uid="uid://cbae4qwr2ov1p" path="res://OtherAssets/MedievalTown/post.tscn" id="10_axl6a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hb7q"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ygdxu"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2j0o"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t3qbo"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lxdhy"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nue1l"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0naef"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cc5av"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bns0m"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fscvl"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8rhx4"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ijrdm"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ks4cu"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_axl6a"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_buc6y"]
+albedo_texture = ExtResource("2_lfu6y")
+
+[node name="MedievalTown" unique_id=1080092590 instance=ExtResource("1_g10os")]
+
+[node name="Fence1" parent="." index="0" unique_id=702759220]
+material_override = SubResource("StandardMaterial3D_2hb7q")
+
+[node name="Fence2" parent="." index="1" unique_id=2080239835]
+material_override = SubResource("StandardMaterial3D_ygdxu")
+
+[node name="Fence3" parent="." index="2" unique_id=49605482]
+material_override = SubResource("StandardMaterial3D_i2j0o")
+
+[node name="Fence4" parent="." index="3" unique_id=286368436]
+material_override = SubResource("StandardMaterial3D_t3qbo")
+
+[node name="House1" parent="." index="4" unique_id=1888571850]
+material_override = SubResource("StandardMaterial3D_lxdhy")
+
+[node name="House2" parent="." index="5" unique_id=773080808]
+material_override = SubResource("StandardMaterial3D_nue1l")
+
+[node name="KeepTower" parent="." index="6" unique_id=765157119]
+material_override = SubResource("StandardMaterial3D_0naef")
+
+[node name="Poste" parent="." index="7" unique_id=1734780793]
+material_override = SubResource("StandardMaterial3D_cc5av")
+
+[node name="Tavern" parent="." index="8" unique_id=1609649546]
+material_override = SubResource("StandardMaterial3D_bns0m")
+
+[node name="TreeBig" parent="." index="9" unique_id=491571213]
+material_override = SubResource("StandardMaterial3D_fscvl")
+
+[node name="TreeSmall" parent="." index="10" unique_id=264814951]
+material_override = SubResource("StandardMaterial3D_8rhx4")
+
+[node name="WindMill" parent="." index="11" unique_id=85139519]
+material_override = SubResource("StandardMaterial3D_ijrdm")
+
+[node name="Cylinder" parent="WindMill" index="0" unique_id=103518576]
+material_override = SubResource("StandardMaterial3D_ks4cu")
+
+[node name="WoodenPost" parent="." index="12" unique_id=1966682578]
+material_override = SubResource("StandardMaterial3D_axl6a")
+
+[node name="Cube_005" parent="WoodenPost" index="0" unique_id=1388452955]
+material_override = SubResource("StandardMaterial3D_buc6y")
+
+[node name="House" parent="." index="13" unique_id=771197086 instance=ExtResource("3_0naef")]
+
+[node name="House3" parent="." index="14" unique_id=16164493 instance=ExtResource("4_cc5av")]
+
+[node name="tower" parent="." index="15" unique_id=665896712 instance=ExtResource("5_bns0m")]
+
+[node name="tavern" parent="." index="16" unique_id=1638123237 instance=ExtResource("6_fscvl")]
+
+[node name="bigtree" parent="." index="17" unique_id=1735829751 instance=ExtResource("7_8rhx4")]
+
+[node name="smalltree" parent="." index="18" unique_id=5567780 instance=ExtResource("8_ijrdm")]
+
+[node name="mill" parent="." index="19" unique_id=561201876 instance=ExtResource("9_ks4cu")]
+
+[node name="post" parent="." index="20" unique_id=788237040 instance=ExtResource("10_axl6a")]

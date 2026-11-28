@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dluhgne6ntf4g"]
+
+[ext_resource type="Script" uid="uid://cmk3y22ig3uce" path="res://select_option.gd" id="1_djboo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_56xj7"]
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[node name="SelectOption" type="Control" unique_id=1655406796 node_paths=PackedStringArray("label")]
+process_mode = 3
+custom_minimum_size = Vector2(600, 50)
+layout_mode = 3
+anchor_right = 0.120000005
+anchor_bottom = 0.32000002
+offset_right = -0.40000916
+offset_bottom = 0.39996338
+script = ExtResource("1_djboo")
+label = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=1015694226]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.38300002
+anchor_bottom = 1.001
+offset_right = 0.19999695
+offset_bottom = -279.346
+label_settings = SubResource("LabelSettings_56xj7")
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=841032994]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(5.760618, 8.642739)
+
+[node name="Button" type="Button" parent="." unique_id=290266335]
+process_mode = 3
+modulate = Color(1.326, 1.326, 1.326, 0)
+z_index = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 230.0
+offset_bottom = 346.245

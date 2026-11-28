@@ -20,3 +20,5 @@ mesh = SubResource("PrismMesh_56xj7")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1439186625]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.3417244, -0.54377997)
 shape = SubResource("ConvexPolygonShape3D_qt2eu")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

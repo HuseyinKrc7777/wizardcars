@@ -1,0 +1,7 @@
+dirt -> https://opengameart.org/content/dirt-004
+rock -> https://opengameart.org/content/desert-rock
+vehicles -> https://opengameart.org/content/lowpoly-public-transport
+player car -> https://opengameart.org/content/low-poly-american-muscle-car
+hat -> https://opengameart.org/content/low-poly-witch-hat
+houses and stuff -> https://opengameart.org/content/low-poly-medieval-village
+gas can -> https://opengameart.org/content/gas-can

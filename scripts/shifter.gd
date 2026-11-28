@@ -9,6 +9,8 @@ var flametscn
 var lasertscn 
 var ramtscn 
 var trailtscn 
+var notaquiredpowers =[]
+var acquiredpowers = []
 
 var PowersByGear = [null,null,null,null,null,null]
 #0 -> 5
@@ -16,7 +18,7 @@ var PowersByGear = [null,null,null,null,null,null]
 
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Point.lock_rotation = true
 	Point.global_position = ResetPoint.global_position
 	
@@ -26,13 +28,7 @@ func _ready() -> void:
 	ramtscn = preload("res://powers/ram/ram.tscn")
 	trailtscn = preload("res://powers/trail/trail.tscn")
 	
-	SetPowerToGear(lasertscn,3)
-	SetPowerToGear(trailtscn,4)
-	SetPowerToGear(ramtscn,5)
-	SetPowerToGear(areatscn,1)
-	
-	
-	
+	notaquiredpowers = [areatscn,flametscn,lasertscn,ramtscn,trailtscn]
 var movement : Vector2
 func _physics_process(delta: float) -> void:
 	if movement != Vector2.ZERO:
@@ -40,15 +36,23 @@ func _physics_process(delta: float) -> void:
 	movement = Vector2.ZERO
 	if Input.is_action_just_pressed("space"):
 		Point.global_position = ResetPoint.global_position
-		
+	for power in acquiredpowers:
+		if !power.isenabled and power.usefullness<10:
+			power.usefullness+=delta
+		elif power.isenabled and power.usefullness>0:
+			power.usefullness-=delta
+			
 
 func SetPowerToGear(power,gear):
 	var gearToArrayGear = gear-1
 	var obj : Object = power.instantiate()
+	acquiredpowers.append(obj)
+	notaquiredpowers.remove_at(notaquiredpowers.find(power))
 	Car.add_child(obj)
 	
 	obj.global_position = Car.global_position
 	PowersByGear[gearToArrayGear] = obj
+	obj.Player = Car
 	
 	if(CurrentGear!=gear):
 		unloadPower(gear)
@@ -65,6 +69,8 @@ func loadPower(gear):
 	if PowersByGear[gearToArrayGear] != null:
 		PowersByGear[gearToArrayGear].process_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
 		PowersByGear[gearToArrayGear].show()
+		PowersByGear[gearToArrayGear].enabled()
+		
 		
 func unloadPower(gear):
 	var gearToArrayGear = gear-1
@@ -72,6 +78,7 @@ func unloadPower(gear):
 	if PowersByGear[gearToArrayGear] != null:
 		PowersByGear[gearToArrayGear].process_mode = Node.PROCESS_MODE_DISABLED
 		PowersByGear[gearToArrayGear].hide()
+		PowersByGear[gearToArrayGear].disabled()
 	#powerobj.queue_free()
 
 func _input(event: InputEvent) -> void:

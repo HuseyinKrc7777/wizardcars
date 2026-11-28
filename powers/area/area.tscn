@@ -9,8 +9,9 @@ height = 0.001
 [sub_resource type="SphereShape3D" id="SphereShape3D_qt2eu"]
 radius = 8.0
 
-[node name="Area" type="Node3D" unique_id=1219851438]
+[node name="Area" type="Node3D" unique_id=1219851438 node_paths=PackedStringArray("area3d")]
 script = ExtResource("1_5vj72")
+area3d = NodePath("Area3D")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1210093049]
 

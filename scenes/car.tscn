@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bwrpenrpdj36m" path="res://scripts/car.gd" id="1_50v30"]
 [ext_resource type="Texture2D" uid="uid://b2b41f2tnteri" path="res://stick.png" id="2_jtldb"]
+[ext_resource type="PackedScene" uid="uid://c2hy23e8gi7x1" path="res://OtherAssets/American Muscle 01/67_camaro.tscn" id="3_50v30"]
+[ext_resource type="PackedScene" uid="uid://cd7wsfir20708" path="res://OtherAssets/hat/hat.tscn" id="4_jtldb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
 albedo_texture = ExtResource("2_jtldb")
@@ -9,10 +11,19 @@ albedo_texture = ExtResource("2_jtldb")
 [sub_resource type="BoxMesh" id="BoxMesh_56xj7"]
 size = Vector3(1, 0.5391846, 2.2387085)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jka67"]
-points = PackedVector3Array(-0.48556328, -0.2696, -1.0660952, 0.4917368, 0.2696, 1.0907048, 0.48058558, -0.2696, 1.0660952, 0.4917368, 0.2696, -1.0907048, -0.4967145, 0.2696, 1.0907048, -0.4967145, 0.2696, -1.0907048, 0.48058558, -0.2696, -1.0660952, -0.48556328, -0.2696, 1.0660952)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5tfq0"]
+radius = 0.36132813
+height = 2.4030762
 
-[node name="Car" type="RigidBody3D" unique_id=2080958358]
+[sub_resource type="PrismMesh" id="PrismMesh_56xj7"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_56xj7"]
+top_radius = 0.35839844
+bottom_radius = 0.35839844
+
+[node name="Car" type="RigidBody3D" unique_id=2080958358 node_paths=PackedStringArray("Arrow")]
+collision_layer = 3
+collision_mask = 3
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 center_of_mass_mode = 1
@@ -20,14 +31,40 @@ center_of_mass = Vector3(0, 0, -0.5)
 contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_50v30")
+Arrow = NodePath("Arrow")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=771692175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23040771, 0.61935425)
+visible = false
 material_override = SubResource("StandardMaterial3D_i5arm")
 mesh = SubResource("BoxMesh_56xj7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1341461962]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23040771, 0.61935425)
-shape = SubResource("ConvexPolygonShape3D_jka67")
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.23040771, 0.6602478)
+shape = SubResource("CapsuleShape3D_5tfq0")
+
+[node name="67camaro" parent="." unique_id=28623768 instance=ExtResource("3_50v30")]
+transform = Transform3D(0.365, 0, 0, 0, 0.365, 0, 0, 0, 0.365, 0, -0.72117794, 0.23016173)
+
+[node name="hat" parent="." unique_id=140611657 instance=ExtResource("4_jtldb")]
+transform = Transform3D(-0.17, 0, -1.4861872e-08, 0, 0.17, 0, 1.4861872e-08, 0, -0.17, 0.020956516, 0.49539757, 0.74305654)
+
+[node name="Arrow" type="Node3D" parent="." unique_id=2067142827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29398096, 0.475)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Arrow" unique_id=1752222060]
+transform = Transform3D(0.4, 0, 0, 0, -1.7484556e-08, 0.4, 0, -0.4, -1.7484556e-08, 0, 0, -2.1224253)
+mesh = SubResource("PrismMesh_56xj7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Arrow" unique_id=588899532]
+transform = Transform3D(0.4, 0, 0, 0, -1.7484556e-08, 0.4, 0, -0.4, -1.7484556e-08, 0, 0.027892709, -1.6302041)
+mesh = SubResource("CylinderMesh_56xj7")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=229503770]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1763299199]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.23040771, 0.6602478)
+shape = SubResource("CapsuleShape3D_5tfq0")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

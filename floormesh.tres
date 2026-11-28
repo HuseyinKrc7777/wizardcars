@@ -1,0 +1,11 @@
+[gd_resource type="PlaneMesh" format=3 uid="uid://b1dpukrlsev5d"]
+
+[ext_resource type="Texture2D" uid="uid://rclxlb1w2u06" path="res://OtherAssets/dirt1.png" id="1_5tfq0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iioo1"]
+albedo_texture = ExtResource("1_5tfq0")
+uv1_scale = Vector3(10, 10, 10)
+
+[resource]
+material = SubResource("StandardMaterial3D_iioo1")
+size = Vector2(100, 100)

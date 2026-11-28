@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b6u2v0nsb6yec"]
+
+[ext_resource type="PackedScene" uid="uid://b3wm8vq386knc" path="res://OtherAssets/Gas_can/Gas_Canister.fbx" id="1_ksgj8"]
+[ext_resource type="Texture2D" uid="uid://bu0cxpinrt6f4" path="res://OtherAssets/Gas_can/GasCan_Base_Color.png" id="2_yl5rp"]
+[ext_resource type="PackedScene" uid="uid://b4khdi2kd1bkr" path="res://OtherAssets/gas.tscn" id="3_yl5rp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v7fyd"]
+albedo_texture = ExtResource("2_yl5rp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7uart"]
+albedo_texture = ExtResource("2_yl5rp")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4os3n"]
+albedo_texture = ExtResource("2_yl5rp")
+
+[node name="Gas_Canister" unique_id=2142475912 instance=ExtResource("1_ksgj8")]
+
+[node name="Gas_Canister" parent="." index="0" unique_id=1468485324]
+material_override = SubResource("StandardMaterial3D_v7fyd")
+
+[node name="Cap" parent="Gas_Canister" index="0" unique_id=741984218]
+material_override = SubResource("StandardMaterial3D_7uart")
+
+[node name="Cap_lock" parent="Gas_Canister/Cap" index="0" unique_id=523738114]
+material_override = SubResource("StandardMaterial3D_4os3n")
+
+[node name="gas" parent="." index="1" unique_id=535821897 instance=ExtResource("3_yl5rp")]

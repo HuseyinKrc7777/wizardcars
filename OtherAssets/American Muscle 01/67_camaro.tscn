@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c2hy23e8gi7x1"]
+
+[ext_resource type="PackedScene" uid="uid://bil3v4ljotdr0" path="res://OtherAssets/American Muscle 01/67camaro.fbx" id="1_ilqex"]
+[ext_resource type="Texture2D" uid="uid://n54nnjajdak" path="res://OtherAssets/American Muscle 01/Black.png" id="2_up2t8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mki38"]
+albedo_texture = ExtResource("2_up2t8")
+
+[node name="67camaro" unique_id=28623768 instance=ExtResource("1_ilqex")]
+
+[node name="67Camaro" parent="." index="0" unique_id=638241023]
+transform = Transform3D(-100, 8.742277e-06, 3.8213706e-13, 0, -4.3711384e-06, 99.99999, 8.742278e-06, 99.99999, 4.3711384e-06, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_mki38")

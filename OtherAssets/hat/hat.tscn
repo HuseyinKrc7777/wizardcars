@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cd7wsfir20708"]
+
+[ext_resource type="PackedScene" uid="uid://c4tb4nfv6dea6" path="res://OtherAssets/hat/hat.blend" id="1_iw3xg"]
+[ext_resource type="Texture2D" uid="uid://csnrepqwfduep" path="res://OtherAssets/hat/cap.jpg" id="2_cdpaw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1jlk"]
+albedo_texture = ExtResource("2_cdpaw")
+
+[node name="hat" unique_id=140611657 instance=ExtResource("1_iw3xg")]
+
+[node name="Plane" parent="." index="0" unique_id=1249513286]
+material_override = SubResource("StandardMaterial3D_g1jlk")
