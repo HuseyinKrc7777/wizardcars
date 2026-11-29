@@ -12,6 +12,7 @@ var trailtscn
 var notaquiredpowers =[]
 var acquiredpowers = []
 
+@export var audioPlayer : AudioStreamPlayer 
 var PowersByGear = [null,null,null,null,null,null]
 #0 -> 5
 # 1 ->6
@@ -42,7 +43,8 @@ func _physics_process(delta: float) -> void:
 		elif power.isenabled and power.usefullness>0:
 			power.usefullness-=delta
 			
-
+func _process(delta: float) -> void:
+	pass
 func SetPowerToGear(power,gear):
 	var gearToArrayGear = gear-1
 	var obj : Object = power.instantiate()
@@ -114,6 +116,7 @@ func shiftEntered(body: Node2D, extra_arg_0: int) -> void:
 		CurrentGear = gears.Reverse
 	
 	if CurrentGear > 0 and CurrentGear<7:
+		audioPlayer.pitch_scale = 1 + CurrentGear/10
 		loadPower(CurrentGear)
 	
 	# boy-5  boy-4 boy-3   boy-2  boy-1 

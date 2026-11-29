@@ -3,6 +3,7 @@ extends RigidBody3D
 @export var Camera : Camera3D
 @export var TimeCounter : Node
 @export var Arrow : Node3D
+@export var audioPlayer : AudioStreamPlayer 
 
 
 var fuelPosition = Vector3(999,0,99)
@@ -39,10 +40,20 @@ func _physics_process(delta: float) -> void:
 	var movement = Input.get_axis("left","right")
 	var forward := -global_transform.basis.z
 	var value = acceleration
+	if linear_velocity.length() > 1:
+		if(audioPlayer.pitch_scale < 1 + (1-gear/10)*1.3):
+			audioPlayer.pitch_scale+=delta
+			
 	if  gear != gears.Reverse and gear != gears.Neutral and linear_velocity.length() >= (gear-1)*2 and linear_velocity.length() < (gear+1)*3 :
 		apply_force(forward * value,forward)
 	elif gear == gears.Reverse and linear_velocity.length() < 7: 
 		apply_force(forward * value*-1,forward*-1)
+		audioPlayer.pitch_scale+=delta
+	else:
+		if audioPlayer.pitch_scale > 0.5:
+			audioPlayer.pitch_scale-=delta
+		
+	
 	
 	DealDamage(gear*0.003)
 	Arrow.look_at(fuelPosition)
