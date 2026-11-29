@@ -40,13 +40,13 @@ func OnNewAreaLoad(coordinatesloaded) ->void:
 		newArea.bottomLeft=bottomLeft
 		
 		
-		var largeTreeAmount = RandomGenerator.randi_range(10,25)
-		var smallTreeAmount = RandomGenerator.randi_range(10,25)
-		var rockAmount = RandomGenerator.randi_range(10,25)
+		var largeTreeAmount = RandomGenerator.randi_range(50,100)
+		var smallTreeAmount = RandomGenerator.randi_range(50,100)
+		var rockAmount = RandomGenerator.randi_range(50,100)
 		var towninhere = RandomGenerator.randf() < 0.1
 		var pos :Vector3 = Car.fuelPosition
 		var checkingForFuelobj = false
-		if(pos.x <= topRight.x and pos.x >= bottomLeft.x and pos.z >=bottomLeft.y and pos.z <= topRight.y ):
+		if(pos.x <= topRight.x and pos.x >= bottomLeft.x and pos.z <=bottomLeft.y and pos.z >= topRight.y ):
 			if fuelobj==null:
 				fuelobj = fuelScene.instantiate()
 				add_child(fuelobj)
@@ -56,15 +56,15 @@ func OnNewAreaLoad(coordinatesloaded) ->void:
 		
 		if(towninhere):
 			var obj = presettowns[0].instantiate()
-			var randPosx = RandomGenerator.randf_range(minf(bottomLeft.x,topRight.x),maxf(bottomLeft.x,topRight.x))
-			var randPosz = RandomGenerator.randf_range(minf(bottomLeft.y,topRight.y),maxf(bottomLeft.y,topRight.y))
-			obj.global_position = Vector3(randPosx,0,randPosz)
+			var randPosx = RandomGenerator.randf_range(bottomLeft.x,topRight.x)
+			var randPosz = RandomGenerator.randf_range(bottomLeft.y,topRight.y)
 			newArea.parentObj.add_child(obj)
+			obj.global_position = Vector3(randPosx,0,randPosz)
 			
 			
 		for i in range(largeTreeAmount):
-			var randPosx = RandomGenerator.randf_range(minf(bottomLeft.x,topRight.x),maxf(bottomLeft.x,topRight.x))
-			var randPosz = RandomGenerator.randf_range(minf(bottomLeft.y,topRight.y),maxf(bottomLeft.y,topRight.y))
+			var randPosx = RandomGenerator.randf_range(bottomLeft.x,topRight.x)
+			var randPosz = RandomGenerator.randf_range(bottomLeft.y,topRight.y)
 			if(checkingForFuelobj and pos.distance_to(Vector3(randPosx,0,randPosz)) < 3):
 				continue
 				
@@ -73,8 +73,8 @@ func OnNewAreaLoad(coordinatesloaded) ->void:
 			obj.global_position = Vector3(randPosx,0,randPosz)
 		
 		for i in range(smallTreeAmount):
-			var randPosx = RandomGenerator.randf_range(minf(bottomLeft.x,topRight.x),maxf(bottomLeft.x,topRight.x))
-			var randPosz = RandomGenerator.randf_range(minf(bottomLeft.y,topRight.y),maxf(bottomLeft.y,topRight.y))
+			var randPosx = RandomGenerator.randf_range(bottomLeft.x,topRight.x)
+			var randPosz = RandomGenerator.randf_range(bottomLeft.y,topRight.y)
 			if(checkingForFuelobj and pos.distance_to(Vector3(randPosx,0,randPosz)) < 3):
 				continue
 			var obj : StaticBody3D = tree2.instantiate()
@@ -82,8 +82,8 @@ func OnNewAreaLoad(coordinatesloaded) ->void:
 			obj.global_position = Vector3(randPosx,0,randPosz)
 			
 		for i in range(rockAmount):
-			var randPosx = RandomGenerator.randf_range(minf(bottomLeft.x,topRight.x),maxf(bottomLeft.x,topRight.x))
-			var randPosz = RandomGenerator.randf_range(minf(bottomLeft.y,topRight.y),maxf(bottomLeft.y,topRight.y))
+			var randPosx = RandomGenerator.randf_range(bottomLeft.x,topRight.x)
+			var randPosz = RandomGenerator.randf_range(bottomLeft.y,topRight.y)
 			if(checkingForFuelobj and pos.distance_to(Vector3(randPosx,0,randPosz)) < 3):
 				continue
 			var obj : StaticBody3D = rock.instantiate()

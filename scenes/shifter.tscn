@@ -19,8 +19,10 @@ layout_mode = 3
 anchor_left = 0.66800004
 anchor_right = 0.99000007
 anchor_bottom = 1.0
-offset_left = -0.5360718
-offset_right = 11.519897
+offset_left = -0.5600586
+offset_top = 5.0
+offset_right = 11.495972
+offset_bottom = 5.0
 mouse_filter = 2
 script = ExtResource("1_mydx2")
 Point = NodePath("Point")
@@ -33,7 +35,7 @@ scale = Vector2(0.27, 0.27)
 texture = ExtResource("2_str30")
 
 [node name="Bounds" type="Node2D" parent="Base" unique_id=2034394706]
-position = Vector2(-14.545511, 5.454601)
+position = Vector2(-4.4445953, 0.7407341)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Base/Bounds" unique_id=951180528]
 position = Vector2(-260.2692, -1082.4917)
@@ -72,6 +74,7 @@ scale = Vector2(20, 20)
 shape = SubResource("RectangleShape2D_56xj7")
 
 [node name="InnerBounds" type="Node2D" parent="Base" unique_id=2018882552]
+position = Vector2(-4349.247, 1030.3704)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Base/InnerBounds" unique_id=12153760]
 position = Vector2(-460.00003, -291.8518)
@@ -192,6 +195,7 @@ shape = SubResource("CircleShape2D_lx3re")
 [node name="Point" type="RigidBody2D" parent="." unique_id=2051523047]
 position = Vector2(172.00006, 233.00002)
 gravity_scale = 0.0
+continuous_cd = 2
 linear_damp = 15.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Point" unique_id=232736080]
@@ -215,6 +219,18 @@ texture = ExtResource("5_str30")
 
 [node name="ResetPoint" type="Node2D" parent="." unique_id=743240377]
 position = Vector2(136, 227)
+
+[node name="test" type="StaticBody2D" parent="." unique_id=760292617]
+position = Vector2(750.9761, -52)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="test" unique_id=827340201]
+position = Vector2(-535.0239, 169)
+polygon = PackedVector2Array(-129.95215, -5, -130, 87, -117.95215, 58, -94.95215, 102, -82.95215, 53, -66.95215, 103, -46.95215, 54, -35.95215, 103, -4.9521484, 55, 12.047852, 104, 20.047852, -4, -57, -13)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="test" unique_id=1303407708]
+position = Vector2(-672.0239, 364)
+rotation = 3.1415925
+polygon = PackedVector2Array(-155.04785, -5.0000305, -152.04785, 101.999985, -133.04785, 39, -117.04785, 83.999985, -97.04785, 44, -80.04785, 82, -58.04785, 44, -32.04785, 77, -24.047852, 83, -5.0478516, 137, 24, 6, -89, 0)
 
 [connection signal="body_entered" from="Base/ShiftAreas/Area2D1" to="." method="shiftEntered" binds= [1]]
 [connection signal="body_entered" from="Base/ShiftAreas/Area2D2" to="." method="shiftEntered" binds= [2]]

@@ -27,7 +27,7 @@ func _ready() -> void:
 		await ObstacleController.ready
 	var stuffToSend = []
 	for floor in floors:
-		stuffToSend.append(Vector4(floor.global_position.x-edgeLength/2,floor.global_position.z-edgeLength/2,floor.global_position.x+edgeLength/2,floor.global_position.z+edgeLength/2))
+		stuffToSend.append(Vector4(floor.global_position.x-edgeLength/2,floor.global_position.z+edgeLength/2,floor.global_position.x+edgeLength/2,floor.global_position.z-edgeLength/2))
 	ObstacleController.OnNewAreaLoad(stuffToSend)
 	
 	
@@ -41,10 +41,10 @@ func _physics_process(delta: float) -> void:
 		
 
 var currentClosest : StaticBody3D 
-var edgeLength = 100
+var edgeLength = 200
 
 func changeGroundPositions()->void:
-	var playerPos = Player.global_position + Player.linear_velocity 
+	var playerPos = Player.global_position
 	var dist = INT64_MAX
 	var newClosest : StaticBody3D
 	for floor in floors:
@@ -83,13 +83,13 @@ func changeGroundPositions()->void:
 		
 		if count ==3:
 			for i in indexesToMove:
-				stuffToSend2.append(Vector4(floors[i].global_position.x-edgeLength/2,floors[i].global_position.z-edgeLength/2,floors[i].global_position.x+edgeLength/2,floors[i].global_position.z+edgeLength/2))
+				stuffToSend2.append(Vector4(floors[i].global_position.x-edgeLength/2,floors[i].global_position.z+edgeLength/2,floors[i].global_position.x+edgeLength/2,floors[i].global_position.z-edgeLength/2))
 				floors[i].translate(3*edgeLength*dir) 
-				stuffToSend.append(Vector4(floors[i].global_position.x-edgeLength/2,floors[i].global_position.z-edgeLength/2,floors[i].global_position.x+edgeLength/2,floors[i].global_position.z+edgeLength/2))
+				stuffToSend.append(Vector4(floors[i].global_position.x-edgeLength/2,floors[i].global_position.z+edgeLength/2,floors[i].global_position.x+edgeLength/2,floors[i].global_position.z-edgeLength/2))
 		else:
 			var amount = edgeLength*sqrt(2)
 			for i in range(5):
-				stuffToSend2.append(Vector4(floors[i].global_position.x-edgeLength/2,floors[i].global_position.z-edgeLength/2,floors[i].global_position.x+edgeLength/2,floors[i].global_position.z+edgeLength/2))
+				stuffToSend2.append(Vector4(floors[i].global_position.x-edgeLength/2,floors[i].global_position.z+edgeLength/2,floors[i].global_position.x+edgeLength/2,floors[i].global_position.z-edgeLength/2))
 				
 			floors[indexesToMove[0]].translate(amount*3*dir)
 			
@@ -100,7 +100,7 @@ func changeGroundPositions()->void:
 			floors[indexesToMove[4]].translate(amount*1*dir)
 			
 			for i in range(5):
-				stuffToSend.append(Vector4(floors[i].global_position.x-edgeLength/2,floors[i].global_position.z-edgeLength/2,floors[i].global_position.x+edgeLength/2,floors[i].global_position.z+edgeLength/2))
+				stuffToSend.append(Vector4(floors[i].global_position.x-edgeLength/2,floors[i].global_position.z+edgeLength/2,floors[i].global_position.x+edgeLength/2,floors[i].global_position.z-edgeLength/2))
 				
 
 			pass

@@ -37,12 +37,19 @@ func _physics_process(delta: float) -> void:
 	movement = Vector2.ZERO
 	if Input.is_action_just_pressed("space"):
 		Point.global_position = ResetPoint.global_position
+		movement = Vector2.ZERO 
 	for power in acquiredpowers:
 		if !power.isenabled and power.usefullness<10:
 			power.usefullness+=delta
 		elif power.isenabled and power.usefullness>0:
 			power.usefullness-=delta
-			
+	if(pitchChange!=0):
+		if(pitchChange>0):
+			audioPlayer.pitch_scale+=delta*2
+			pitchChange-=delta*2
+		else:
+			audioPlayer.pitch_scale-=delta*2
+			pitchChange+=delta*2
 func _process(delta: float) -> void:
 	pass
 func SetPowerToGear(power,gear):
@@ -90,13 +97,14 @@ func _input(event: InputEvent) -> void:
 
 enum gears{Neutral,First,Second,Third,Fourth,Fifth,Sixth,Reverse}
 
-
+var pitchChange = 0
 var CurrentGear = gears.Neutral
 var LastGear = gears.Neutral
 var LastTenGears = []
 func shiftEntered(body: Node2D, extra_arg_0: int) -> void:
 	if CurrentGear > 0 and CurrentGear<7:
 		unloadPower(CurrentGear)
+	var size : int = LastTenGears.size()
 	LastGear = CurrentGear
 	if extra_arg_0 == 0:
 		CurrentGear = gears.Neutral
@@ -116,7 +124,6 @@ func shiftEntered(body: Node2D, extra_arg_0: int) -> void:
 		CurrentGear = gears.Reverse
 	
 	if CurrentGear > 0 and CurrentGear<7:
-		audioPlayer.pitch_scale = 1 + CurrentGear/10
 		loadPower(CurrentGear)
 	
 	# boy-5  boy-4 boy-3   boy-2  boy-1 
@@ -124,10 +131,20 @@ func shiftEntered(body: Node2D, extra_arg_0: int) -> void:
 	#boy-5 == boy-1 ve boy -4 == boy-2 
 	# boy - 5 + 1 == boy-3
 	#if Input.is_action_pressed("space"):
-	var size : int = LastTenGears.size()
+	
 
 	if(LastGear!=CurrentGear):
+		if size > 2 and LastTenGears[size-2] < CurrentGear:
+			pitchChange+=-0.5
+		elif size > 2 and LastTenGears[size-2] > CurrentGear:
+			pitchChange+=0.5
 		LastTenGears.append(CurrentGear)
+		
+		 
+		
+			
+	
+	
 	
 	if(size > 5 and LastTenGears[size-5] == LastTenGears[size-1] and LastTenGears[size-4] == LastTenGears[size-2] and LastTenGears[size-5] + 1 == LastTenGears[size-3]):
 		Car.jump()

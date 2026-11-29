@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b65x2fcowdyu1"]
+
+[ext_resource type="Script" uid="uid://dxoxelldndv0w" path="res://scenes/tire_mark.gd" id="1_ybnvy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wnhy0"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 1)
+metallic_specular = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0vcj"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_56xj7"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_w0vcj")
+size = Vector2(0.1, 0.1)
+
+[node name="TireMark" type="MeshInstance3D" unique_id=1275462857]
+material_override = SubResource("StandardMaterial3D_wnhy0")
+mesh = SubResource("PlaneMesh_56xj7")
+script = ExtResource("1_ybnvy")

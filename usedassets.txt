@@ -6,3 +6,4 @@ hat -> https://opengameart.org/content/low-poly-witch-hat
 houses and stuff -> https://opengameart.org/content/low-poly-medieval-village
 gas can -> https://opengameart.org/content/gas-can
 engine sound -> https://opengameart.org/content/car-engine-loop-96khz-4s
+tire sound -> https://opengameart.org/content/car-tire-squeal-skid-loop

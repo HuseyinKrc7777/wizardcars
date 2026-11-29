@@ -5,7 +5,7 @@ extends Node
 
 var timer = 0
 var EnemyCount = 0
-var enemySpawnTime = 25
+var enemySpawnTime = 20
 var basicEnemy 
 
 
@@ -16,8 +16,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	timer += delta
 	if(timer > enemySpawnTime):
-		var number = 5 + (int)(TimeCounter.time / 30)
-		if(EnemyCount < 50):
+		var number = 2 + clamp(0,(int)(TimeCounter.time / 30),10)
+		if EnemyCount < clamp(5,(int)(TimeCounter.time / 30),50):
 			spawnEnemy(basicEnemy,number)
 		EnemyCount+=number
 		timer = 0
@@ -31,7 +31,7 @@ func spawnEnemy(enemy,count : int) -> void:
 		var angle = randi_range(0,360)
 		#needed help here for direction calculation
 		var randomDirection = Vector3.RIGHT.rotated(Vector3.UP, angle)
-		var randomPosition = Player.global_position+Player.linear_velocity*5 + randomDirection * 45.0
+		var randomPosition = Player.global_position + randomDirection * 100
 
 		#var randomPosition = Player.global_position.
 		randomPosition.y = Player.position.y + 1

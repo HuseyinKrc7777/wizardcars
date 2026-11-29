@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bwlys1sid5ihb"]
+
+[ext_resource type="Script" uid="uid://btpqi0eh2tsgg" path="res://Enemies/label_3d.gd" id="1_0hjcj"]
+
+[node name="DamageLabel" type="Label3D" unique_id=1272140350]
+modulate = Color(0.7882353, 0.12156863, 0, 1)
+font_size = 138
+outline_size = 20
+script = ExtResource("1_0hjcj")
