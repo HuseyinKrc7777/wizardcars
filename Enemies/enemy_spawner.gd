@@ -5,21 +5,34 @@ extends Node
 
 var timer = 0
 var EnemyCount = 0
-var enemySpawnTime = 20
+var enemySpawnTime = 60
 var basicEnemy 
+var laserEnemy 
+var fireballEnemy 
+
 
 
 func _ready() -> void:
 	basicEnemy = preload("res://Enemies/basic_enemy.tscn")
+	laserEnemy = preload("res://Enemies/basic_enemy_laser.tscn")
+	fireballEnemy = preload("res://Enemies/basic_enemy_fireball.tscn")
+	spawnEnemy(basicEnemy,1)
+	enemies = [fireballEnemy,basicEnemy,laserEnemy]
+	
 	pass
 
+var enemytypecounter = 0
+var enemies = []
 func _process(delta: float) -> void:
 	timer += delta
 	if(timer > enemySpawnTime):
-		var number = 2 + clamp(0,(int)(TimeCounter.time / 30),10)
-		if EnemyCount < clamp(5,(int)(TimeCounter.time / 30),50):
-			spawnEnemy(basicEnemy,number)
+		var number = 1
+		if EnemyCount < 15:
+			spawnEnemy(enemies[enemytypecounter],number)
 		EnemyCount+=number
+		enemytypecounter+=1
+		if(enemytypecounter == enemies.size()):
+			enemytypecounter=0
 		timer = 0
 	pass
 	
@@ -43,6 +56,6 @@ func spawnEnemy(enemy,count : int) -> void:
 		#5-10 dk arası daha fazla
 		# ve 10-30 dk arası daha da fazla
 		# 30 dan sonra gittikçe daha da artarak  , her dakika artış değeri değişecek 
-		obj.setHealth(obj.startHealth*maxf(1,TimeCounter.time/10)) 
+		#obj.setHealth(1500+TimeCounter.time) 
 		
 	pass

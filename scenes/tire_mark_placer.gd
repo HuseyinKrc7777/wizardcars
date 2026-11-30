@@ -18,7 +18,7 @@ func PlaceMark():
 		
 		#obj.mesh.size.x = prev.global_position.distance_to(global_position)
 		obj.mesh.size.y = prev.global_position.distance_to(global_position)*1.3
-		
+		obj.get_child(0).scale.x = obj.mesh.size.y
 	prev = obj
 
 var timer = 0

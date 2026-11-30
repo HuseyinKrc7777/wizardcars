@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b65x2fcowdyu1"]
 
 [ext_resource type="Script" uid="uid://dxoxelldndv0w" path="res://scenes/tire_mark.gd" id="1_ybnvy"]
+[ext_resource type="PackedScene" uid="uid://jraqa3k5yyme" path="res://scenes/animated_sprite_3d.tscn" id="2_wsv0g"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wnhy0"]
 transparency = 1
@@ -20,3 +21,6 @@ size = Vector2(0.1, 0.1)
 material_override = SubResource("StandardMaterial3D_wnhy0")
 mesh = SubResource("PlaneMesh_56xj7")
 script = ExtResource("1_ybnvy")
+
+[node name="AnimatedSprite3D" parent="." unique_id=1842405999 instance=ExtResource("2_wsv0g")]
+transform = Transform3D(0.57, 0, 0, 0, 0.57, 0, 0, 0, 0.57, 0, 0.35479778, 0)

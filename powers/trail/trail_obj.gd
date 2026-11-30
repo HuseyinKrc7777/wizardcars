@@ -14,6 +14,6 @@ func changeHeight(height : float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Enemy"):
 		
-		body.DealDamage(damageAmount)
+		body.DealDamage(damageAmount*clampf(2.5-counter*2,1,2.5))
 		print(damageAmount)
 	pass # Replace with function body.

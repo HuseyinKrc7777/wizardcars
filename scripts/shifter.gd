@@ -19,7 +19,7 @@ var PowersByGear = [null,null,null,null,null,null]
 
 
 func _ready() -> void:
-	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Point.lock_rotation = true
 	Point.global_position = ResetPoint.global_position
 	
@@ -30,6 +30,11 @@ func _ready() -> void:
 	trailtscn = preload("res://powers/trail/trail.tscn")
 	
 	notaquiredpowers = [areatscn,flametscn,lasertscn,ramtscn,trailtscn]
+	
+	SetPowerToGear(trailtscn,1)
+	#SetPowerToGear(ramtscn,2)
+	
+	
 var movement : Vector2
 func _physics_process(delta: float) -> void:
 	if movement != Vector2.ZERO:
@@ -40,9 +45,11 @@ func _physics_process(delta: float) -> void:
 		movement = Vector2.ZERO 
 	for power in acquiredpowers:
 		if !power.isenabled and power.usefullness<10:
-			power.usefullness+=delta
+			pass
+			#power.usefullness+=delta
 		elif power.isenabled and power.usefullness>0:
-			power.usefullness-=delta
+			pass
+			#power.usefullness-=delta
 	if(pitchChange!=0):
 		if(pitchChange>0):
 			audioPlayer.pitch_scale+=delta*2
@@ -63,8 +70,10 @@ func SetPowerToGear(power,gear):
 	PowersByGear[gearToArrayGear] = obj
 	obj.Player = Car
 	
+	loadPower(gear)
 	if(CurrentGear!=gear):
-		unloadPower(gear)
+		pass
+		#unloadPower(gear)
 	
 	pass
 
@@ -102,8 +111,8 @@ var CurrentGear = gears.Neutral
 var LastGear = gears.Neutral
 var LastTenGears = []
 func shiftEntered(body: Node2D, extra_arg_0: int) -> void:
-	if CurrentGear > 0 and CurrentGear<7:
-		unloadPower(CurrentGear)
+	#if CurrentGear > 0 and CurrentGear<7:
+		#unloadPower(CurrentGear)
 	var size : int = LastTenGears.size()
 	LastGear = CurrentGear
 	if extra_arg_0 == 0:
@@ -123,8 +132,8 @@ func shiftEntered(body: Node2D, extra_arg_0: int) -> void:
 	elif extra_arg_0 == -1:
 		CurrentGear = gears.Reverse
 	
-	if CurrentGear > 0 and CurrentGear<7:
-		loadPower(CurrentGear)
+	#if CurrentGear > 0 and CurrentGear<7:
+		#loadPower(CurrentGear)
 	
 	# boy-5  boy-4 boy-3   boy-2  boy-1 
 	# 1      0       2        0      1
@@ -135,9 +144,9 @@ func shiftEntered(body: Node2D, extra_arg_0: int) -> void:
 
 	if(LastGear!=CurrentGear):
 		if size > 2 and LastTenGears[size-2] < CurrentGear:
-			pitchChange+=-0.5
+			pitchChange+=-0.5-CurrentGear/20
 		elif size > 2 and LastTenGears[size-2] > CurrentGear:
-			pitchChange+=0.5
+			pitchChange+=0.5+CurrentGear/20
 		LastTenGears.append(CurrentGear)
 		
 		 

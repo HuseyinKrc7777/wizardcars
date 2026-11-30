@@ -6,7 +6,8 @@ var usefullness = 10
 var isenabled = false
 var baseArea
 func _process(delta: float) -> void:
-	scale=Vector3(1,1,1)*usefullness/10
+	pass
+	#scale=Vector3(1,1,1)*usefullness/10
 
 
 func enabled() :

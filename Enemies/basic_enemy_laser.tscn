@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://t4yaoh7qq1ax"]
+
+[ext_resource type="Script" uid="uid://dx2rbkibxg3ep" path="res://Enemies/basic_enemy.gd" id="1_dqmhk"]
+[ext_resource type="Texture2D" uid="uid://bhrutt6hduuu7" path="res://star.png" id="2_qfwof"]
+[ext_resource type="PackedScene" uid="uid://c7s5126w16r47" path="res://OtherAssets/taxi_2.tscn" id="3_ld5dg"]
+[ext_resource type="PackedScene" uid="uid://d0qu3brkvnrh4" path="res://powers/laser/laser.tscn" id="4_qfwof"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lx3re"]
+albedo_texture = ExtResource("2_qfwof")
+emission_enabled = true
+emission = Color(0.52837336, 0.40527505, 0.37601316, 1)
+emission_energy_multiplier = 2.03
+
+[sub_resource type="BoxMesh" id="BoxMesh_56xj7"]
+material = SubResource("StandardMaterial3D_lx3re")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_56xj7"]
+size = Vector3(1.8227539, 1, 3.5580902)
+
+[node name="LaserEnemy" type="RigidBody3D" unique_id=2050726255 groups=["Enemy"]]
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("1_dqmhk")
+speed = 10
+maxSpeed = 10
+health = 350
+isLasering = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1319548825]
+visible = false
+mesh = SubResource("BoxMesh_56xj7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=331444446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.052490234, 0, 0.040672302)
+shape = SubResource("BoxShape3D_56xj7")
+
+[node name="Taxi2" parent="." unique_id=1137220275 instance=ExtResource("3_ld5dg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Laser" parent="." unique_id=1113722701 instance=ExtResource("4_qfwof")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28581, -1.1317654)
+enemyGroup = "Player"

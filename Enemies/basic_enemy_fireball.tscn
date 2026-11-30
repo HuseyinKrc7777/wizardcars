@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://doork2dmmopld"]
+
+[ext_resource type="Script" uid="uid://dx2rbkibxg3ep" path="res://Enemies/basic_enemy.gd" id="1_i1m3h"]
+[ext_resource type="Texture2D" uid="uid://bhrutt6hduuu7" path="res://star.png" id="2_bf3mj"]
+[ext_resource type="PackedScene" uid="uid://c7s5126w16r47" path="res://OtherAssets/taxi_2.tscn" id="3_xd5r3"]
+[ext_resource type="Script" uid="uid://tj7phw4unbq" path="res://Enemies/fireballspawner.gd" id="4_bf3mj"]
+[ext_resource type="PackedScene" uid="uid://cd7wsfir20708" path="res://OtherAssets/hat/hat.tscn" id="5_xd5r3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lx3re"]
+albedo_texture = ExtResource("2_bf3mj")
+emission_enabled = true
+emission = Color(0.52837336, 0.40527505, 0.37601316, 1)
+emission_energy_multiplier = 2.03
+
+[sub_resource type="BoxMesh" id="BoxMesh_56xj7"]
+material = SubResource("StandardMaterial3D_lx3re")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_56xj7"]
+size = Vector3(1.8227539, 1, 3.5580902)
+
+[node name="BasicEnemyFireball" type="RigidBody3D" unique_id=2050726255 node_paths=PackedStringArray("fireballObject") groups=["Enemy"]]
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("1_i1m3h")
+speed = 5
+maxSpeed = 5
+health = 250
+isFireBalling = true
+fireballObject = NodePath("fireballspawner")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1319548825]
+visible = false
+mesh = SubResource("BoxMesh_56xj7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=331444446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.052490234, 0, 0.040672302)
+shape = SubResource("BoxShape3D_56xj7")
+
+[node name="Taxi2" parent="." unique_id=1137220275 instance=ExtResource("3_xd5r3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="fireballspawner" type="Node3D" parent="." unique_id=1806918648]
+script = ExtResource("4_bf3mj")
+enemyGroup = "Player"
+
+[node name="hat" parent="." unique_id=140611657 instance=ExtResource("5_xd5r3")]
+transform = Transform3D(0.415, 0, 0, 0, 0.415, 0, 0, 0, 0.415, -0.14688885, 1.334343, 0.0023047924)

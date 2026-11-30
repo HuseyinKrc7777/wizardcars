@@ -28,6 +28,7 @@ window/stretch/aspect="expand"
 
 Enemy="this object is an enemy to the player"
 GasCanister=""
+Player=""
 
 [input]
 

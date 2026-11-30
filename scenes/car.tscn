@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c2hy23e8gi7x1" path="res://OtherAssets/American Muscle 01/67_camaro.tscn" id="3_50v30"]
 [ext_resource type="PackedScene" uid="uid://cd7wsfir20708" path="res://OtherAssets/hat/hat.tscn" id="4_jtldb"]
 [ext_resource type="Script" uid="uid://mj3kkflim08o" path="res://scenes/tire_mark_placer.gd" id="5_3mrxu"]
+[ext_resource type="PackedScene" uid="uid://c0l1kqpwykkpq" path="res://powers/ram/ram.tscn" id="6_cp117"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5arm"]
 albedo_texture = ExtResource("2_jtldb")
@@ -29,7 +30,7 @@ loop_mode = 1
 loop_end = 280000
 mix_rate = 96000
 
-[node name="Car" type="RigidBody3D" unique_id=2080958358 node_paths=PackedStringArray("Arrow", "tireAudioPlayer")]
+[node name="Car" type="RigidBody3D" unique_id=2080958358 node_paths=PackedStringArray("Arrow", "tireAudioPlayer", "Ram") groups=["Player"]]
 collision_layer = 3
 collision_mask = 3
 axis_lock_angular_x = true
@@ -41,6 +42,7 @@ max_contacts_reported = 4
 script = ExtResource("1_50v30")
 Arrow = NodePath("Arrow")
 tireAudioPlayer = NodePath("AudioStreamPlayer")
+Ram = NodePath("Ram")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=771692175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23040771, 0.61935425)
@@ -96,6 +98,8 @@ script = ExtResource("5_3mrxu")
 [node name="TireMarkPlacer4" type="Node3D" parent="." unique_id=13454858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24696341, -0.48475567, 1.3680241)
 script = ExtResource("5_3mrxu")
+
+[node name="Ram" parent="." unique_id=329170712 instance=ExtResource("6_cp117")]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

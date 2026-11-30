@@ -5,14 +5,14 @@ extends RigidBody3D
 @export var Arrow : Node3D
 @export var audioPlayer : AudioStreamPlayer 
 @export var tireAudioPlayer : AudioStreamPlayer 
-
+@export var Ram : Node3D
 
 var fuelPosition = Vector3(999,0,99)
 
 enum gears{Neutral,First,Second,Third,Fourth,Fifth,Sixth,Reverse}
 
 var health :float = 200
-var contactDamageVelocityMultiplier = 0.5
+var contactDamageVelocityMultiplier = 1.5
 var baseContactDamage = 2
 var Defense = 2
 var acceleration = 30
@@ -29,11 +29,12 @@ var BaseDamage = 100
 func _ready() -> void:
 	if not shifter.is_node_ready():
 		await shifter.ready
-	selectScreen.generateSelectOption(3)
+	#selectScreen.generateSelectOption(3)
 	var angle = randi_range(0,360)
 	var randomDirection = Vector3.RIGHT.rotated(Vector3.UP, angle)
 	fuelPosition = global_position+linear_velocity*5 + randomDirection * (500.0 + minf(TimeCounter.time,TimeCounter.time*TimeCounter.time/60))
 	print(fuelPosition)
+	Ram.Player = self
 	pass
 
 func _physics_process(delta: float) -> void:
@@ -41,6 +42,12 @@ func _physics_process(delta: float) -> void:
 	var movement = Input.get_axis("left","right")
 	var forward := -global_transform.basis.z
 	var value = acceleration
+	if linear_velocity.length() > 20:
+		Ram.show()
+		Ram.process_mode=Node.PROCESS_MODE_ALWAYS
+	else:
+		Ram.hide()
+		Ram.process_mode=Node.PROCESS_MODE_DISABLED
 	if linear_velocity.length() > 1:
 		if(audioPlayer.pitch_scale < 1 + (1-gear/10)*1.3):
 			audioPlayer.pitch_scale+=delta
@@ -95,6 +102,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	pass
 
 func addXp(value)->void:
+	return
 	xpToNextLevel-=value
 	while(xpToNextLevel<0):
 		currentLevel+=1
@@ -122,11 +130,11 @@ func _on_body_entered(body: Node) -> void:
 		var recievedDamage = clamp(body.DealDamage(damage) - Defense,0,99)
 		DealDamage(recievedDamage)
 	if body.is_in_group("GasCanister"):
-		health+=100
+		health+=200
 		body.queue_free()
 		var angle = randi_range(0,360)
 		var randomDirection = Vector3.RIGHT.rotated(Vector3.UP, angle)
-		fuelPosition = global_position+linear_velocity*5 + randomDirection * (500.0 + minf(TimeCounter.time,TimeCounter.time*TimeCounter.time/60))
+		fuelPosition = global_position+linear_velocity*5 + randomDirection * minf(5000,(500.0 + minf(TimeCounter.time,TimeCounter.time*TimeCounter.time/60)))
 	var is_on_layer_2 = (body.collision_layer & (1 << 1)) != 0
 	if(is_on_layer_2):
 		var dir = global_position.direction_to(body.global_position)

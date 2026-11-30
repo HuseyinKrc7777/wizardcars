@@ -2,7 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bpwdpwj8vqpwl" path="res://powers/laser/laser.gd" id="1_brb6j"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brb6j"]
+transparency = 1
+albedo_color = Color(0.1254902, 0.3647059, 1, 0.76862746)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_56xj7"]
+material = SubResource("StandardMaterial3D_brb6j")
 height = 20.0
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5uox2"]
