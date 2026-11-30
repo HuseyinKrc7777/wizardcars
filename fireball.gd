@@ -2,7 +2,7 @@ extends Node3D
 
 var speed = 0.05
 var enemyGroup
-var damage = 35
+var damage = 25
 
 func _process(delta: float) -> void:
 	translate(Vector3.DOWN*speed)

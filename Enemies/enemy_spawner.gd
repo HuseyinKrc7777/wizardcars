@@ -5,7 +5,7 @@ extends Node
 
 var timer = 0
 var EnemyCount = 0
-var enemySpawnTime = 60
+var enemySpawnTime = 45
 var basicEnemy 
 var laserEnemy 
 var fireballEnemy 
@@ -16,8 +16,8 @@ func _ready() -> void:
 	basicEnemy = preload("res://Enemies/basic_enemy.tscn")
 	laserEnemy = preload("res://Enemies/basic_enemy_laser.tscn")
 	fireballEnemy = preload("res://Enemies/basic_enemy_fireball.tscn")
-	spawnEnemy(basicEnemy,1)
-	enemies = [fireballEnemy,basicEnemy,laserEnemy]
+	spawnEnemy(basicEnemy,2)
+	enemies = [basicEnemy,laserEnemy,fireballEnemy]
 	
 	pass
 
@@ -26,8 +26,10 @@ var enemies = []
 func _process(delta: float) -> void:
 	timer += delta
 	if(timer > enemySpawnTime):
-		var number = 1
-		if EnemyCount < 15:
+		var number = clampi(1,TimeCounter.time/120,4)
+		if(EnemyCount==1):
+			number += 2
+		if EnemyCount < 40:
 			spawnEnemy(enemies[enemytypecounter],number)
 		EnemyCount+=number
 		enemytypecounter+=1

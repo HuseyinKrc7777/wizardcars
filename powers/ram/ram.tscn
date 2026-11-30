@@ -18,6 +18,7 @@ points = PackedVector3Array(0, 0.5275, 0.3825, 0.9425, -0.5275, 0.3825, 0, 0.527
 script = ExtResource("1_lcnb3")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1563543401]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, 0, 0, 1.37, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1968156186]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.3417244, -0.54377997)
@@ -31,6 +32,6 @@ shape = SubResource("ConvexPolygonShape3D_qt2eu")
 transform = Transform3D(4.685, 0, 0, 0, 1.0813422, -2.6563158, 0, 9.100985, 0.3156127, 0, 0.95409846, 3.9434779)
 billboard = 0
 double_sided = true
-frame_progress = 0.7772943
+frame_progress = 0.11462022
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -41,8 +41,9 @@ func _physics_process(delta: float) -> void:
 		Point.apply_impulse(movement*3)
 	movement = Vector2.ZERO
 	if Input.is_action_just_pressed("space"):
-		Point.global_position = ResetPoint.global_position
-		movement = Vector2.ZERO 
+		pass
+		#Point.global_position = ResetPoint.global_position
+		#movement = Vector2.ZERO 
 	for power in acquiredpowers:
 		if !power.isenabled and power.usefullness<10:
 			pass

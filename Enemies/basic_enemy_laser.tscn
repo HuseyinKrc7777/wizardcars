@@ -21,8 +21,8 @@ size = Vector3(1.8227539, 1, 3.5580902)
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_dqmhk")
-speed = 10
-maxSpeed = 10
+speed = 12
+maxSpeed = 12
 health = 350
 isLasering = true
 

@@ -1,13 +1,17 @@
 [gd_scene format=4 uid="uid://srdmoq8iwx5k"]
 
 [ext_resource type="PackedScene" uid="uid://dq2hnmvfdtf4t" path="res://scenes/car.tscn" id="1_cpr0p"]
+[ext_resource type="Script" uid="uid://c2c1kmdbi0oxr" path="res://scenes/menu.gd" id="1_qy1jj"]
+[ext_resource type="AudioStream" uid="uid://e5ily3an4igk" path="res://sega-rally-15-game-over-yeah1.mp3" id="2_3xj3m"]
 [ext_resource type="PackedScene" uid="uid://cn7uf5f33whk6" path="res://scenes/shifter.tscn" id="3_s0nni"]
 [ext_resource type="PackedScene" uid="uid://ua604yfgr8ac" path="res://Enemies/enemy_spawner.tscn" id="4_78awf"]
 [ext_resource type="Script" uid="uid://duy8yeg4gsg5b" path="res://scenes/time_counter.gd" id="5_s0nni"]
 [ext_resource type="Script" uid="uid://dy12ow1f2pcb3" path="res://scenes/map_controller.gd" id="6_aug50"]
 [ext_resource type="PlaneMesh" uid="uid://b1dpukrlsev5d" path="res://floormesh.tres" id="6_kiw3p"]
 [ext_resource type="Script" uid="uid://s7ymc3cqijjt" path="res://scenes/selectcontroller.gd" id="7_400sg"]
+[ext_resource type="Script" uid="uid://clcslgvjf42et" path="res://scenes/virtual_joystick.gd" id="7_mcffj"]
 [ext_resource type="Script" uid="uid://diap4xbkmit0b" path="res://scenes/obstacle_controller.gd" id="8_400sg"]
+[ext_resource type="Script" uid="uid://dbljgsj7ag7pc" path="res://scenes/label_3d.gd" id="9_g4kob"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xowi"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -19,6 +23,13 @@ sky_material = SubResource("ProceduralSkyMaterial_4xowi")
 [sub_resource type="Environment" id="Environment_noarx"]
 background_mode = 2
 sky = SubResource("Sky_a202f")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7vnv7"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_400sg"]
+font_size = 40
+font_color = Color(0.2784314, 1, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aug50"]
 size = Vector3(200, 0.2, 200)
@@ -47,11 +58,37 @@ environment = SubResource("Environment_noarx")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
+[node name="Menu" type="Control" parent="." unique_id=156071300 node_paths=PackedStringArray("label", "audio")]
+process_mode = 3
+layout_mode = 3
+anchor_right = 0.99600005
+anchor_bottom = 0.998
+offset_right = 0.67993164
+offset_bottom = 0.15991211
+mouse_filter = 1
+script = ExtResource("1_qy1jj")
+label = NodePath("../Car/Label3D")
+audio = NodePath("AudioStreamPlayer")
+
+[node name="Button" type="Button" parent="Menu" unique_id=1224575685]
+process_mode = 3
+z_index = 1
+layout_mode = 0
+offset_left = 861.0
+offset_top = 666.0
+offset_right = 1053.0
+offset_bottom = 737.0
+text = "Back To Menu"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Menu" unique_id=882202565]
+process_mode = 3
+stream = ExtResource("2_3xj3m")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1479896986]
 transform = Transform3D(1, 0, 0, 0, 0.53582674, 0.8443279, 0, -0.8443279, 0.53582674, 0, 12.811, 12.414)
 fov = 83.3
 
-[node name="Car" parent="." unique_id=2080958358 node_paths=PackedStringArray("shifter", "Camera", "TimeCounter", "audioPlayer", "healthLabel", "xpLabel", "selectScreen") instance=ExtResource("1_cpr0p")]
+[node name="Car" parent="." unique_id=2080958358 node_paths=PackedStringArray("shifter", "Camera", "TimeCounter", "audioPlayer", "healthLabel", "xpLabel", "selectScreen", "Menu") instance=ExtResource("1_cpr0p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7367179, 0)
 shifter = NodePath("../Shifter")
 Camera = NodePath("../Camera3D")
@@ -60,6 +97,16 @@ audioPlayer = NodePath("../AudioStreamPlayer")
 healthLabel = NodePath("../HUD/Health")
 xpLabel = NodePath("../HUD/xp")
 selectScreen = NodePath("../SelectScreen")
+Menu = NodePath("../Menu")
+
+[node name="Label3D" type="Label3D" parent="Car" unique_id=254506974]
+process_mode = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7702658, 0)
+no_depth_test = true
+fixed_size = true
+text = "Paused"
+uppercase = true
+script = ExtResource("9_g4kob")
 
 [node name="Shifter" parent="." unique_id=1435156013 node_paths=PackedStringArray("Car", "audioPlayer") instance=ExtResource("3_s0nni")]
 offset_left = 0.46392822
@@ -79,6 +126,7 @@ anchor_right = 1.0
 anchor_bottom = 0.082
 offset_right = 1.0
 offset_bottom = -0.13600159
+mouse_filter = 2
 
 [node name="Time" type="Label" parent="HUD" unique_id=1245801693]
 layout_mode = 1
@@ -91,6 +139,7 @@ offset_left = -56.5
 offset_top = 0.014000177
 offset_right = 56.5
 offset_bottom = 38.014
+label_settings = SubResource("LabelSettings_7vnv7")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -105,6 +154,7 @@ offset_left = -105.48901
 offset_top = -19.502998
 offset_right = 105.51099
 offset_bottom = 19.497002
+label_settings = SubResource("LabelSettings_400sg")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -122,6 +172,27 @@ offset_right = 105.52698
 offset_bottom = -29.98803
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="HUD" unique_id=1642810561 node_paths=PackedStringArray("button")]
+process_mode = 3
+layout_mode = 0
+offset_left = 133.0
+offset_top = 742.0
+offset_right = 550.0
+offset_bottom = 966.0
+action_left = &"left"
+action_right = &"right"
+script = ExtResource("7_mcffj")
+button = NodePath("../Button")
+
+[node name="Button" type="Button" parent="HUD" unique_id=1479521706]
+process_mode = 3
+layout_mode = 0
+offset_left = 45.0
+offset_top = 28.0
+offset_right = 224.0
+offset_bottom = 97.0
+text = "pause"
 
 [node name="TimeCounter" type="Node" parent="." unique_id=417516990 node_paths=PackedStringArray("timeLabel")]
 script = ExtResource("5_s0nni")
@@ -228,8 +299,9 @@ anchor_top = 0.162
 anchor_right = 0.99600005
 anchor_bottom = 0.96000004
 offset_top = -0.9600067
-offset_right = 0.67993164
-offset_bottom = 21.199951
+offset_right = 13.679932
+offset_bottom = -625.80005
+mouse_filter = 2
 alignment = 1
 script = ExtResource("7_400sg")
 shifter = NodePath("../Shifter")
@@ -242,3 +314,6 @@ Car = NodePath("../Car")
 stream = SubResource("AudioStreamWAV_400sg")
 volume_db = -5.0
 autoplay = true
+
+[connection signal="pressed" from="Menu/Button" to="Menu" method="_on_button_pressed"]
+[connection signal="pressed" from="HUD/Button" to="HUD/VirtualJoystick" method="_on_button_pressed"]

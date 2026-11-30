@@ -3,7 +3,7 @@ extends Node3D
 var Player
 
 var timer = 0
-var firetime = 0.5
+var firetime = 0.7
 @export var enemyGroup : String
 var fireballScene : PackedScene
 func _ready() -> void:
@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 		timer=0
 		var angle = randi_range(0,360)
 		var randomDirection = Vector3.RIGHT.rotated(Vector3.UP, angle)
-		var randomDistance = randf_range(0,55)
+		var randomDistance = randf_range(0,55+Player.linear_velocity.length())
 		var randomPosition = Player.global_position + randomDirection * randomDistance
 		fire(randomPosition)
 	pass

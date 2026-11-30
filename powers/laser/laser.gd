@@ -2,8 +2,8 @@ extends Node3D
 var bodyList = []
 
 var counter = 0
-var damageTime = 0.5
-var damageAmount = 3
+var damageTime = 0.7
+var damageAmount = 1
 var Player
 var nameOfPower = "LASER"
 var usefullness = 10
@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if(body.is_in_group(enemyGroup)):
 		bodyList.append(body)
-		body.DealDamage(1)
+		body.DealDamage(0.5)
 		
 	pass # Replace with function body.
 

@@ -44,6 +44,7 @@ func DealDamage(damage) -> int:
 	var obj :Label3D= damageLabelScene.instantiate()
 	get_parent().add_child(obj)
 	obj.text = "%.1f"%damage
+	obj.scale = Vector3(1,1,1) * (1 + damage / 50 ) 
 	obj.global_position=global_position
 	if(health>0):
 		return contactDamage

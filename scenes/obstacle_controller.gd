@@ -40,9 +40,9 @@ func OnNewAreaLoad(coordinatesloaded) ->void:
 		newArea.bottomLeft=bottomLeft
 		
 		
-		var largeTreeAmount = RandomGenerator.randi_range(50,100)
-		var smallTreeAmount = RandomGenerator.randi_range(50,100)
-		var rockAmount = RandomGenerator.randi_range(50,100)
+		var largeTreeAmount = RandomGenerator.randi_range(90,150)
+		var smallTreeAmount = RandomGenerator.randi_range(90,150)
+		var rockAmount = RandomGenerator.randi_range(90,150)
 		var towninhere = RandomGenerator.randf() < 0.1
 		var pos :Vector3 = Car.fuelPosition
 		var checkingForFuelobj = false

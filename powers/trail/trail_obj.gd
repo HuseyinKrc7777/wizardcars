@@ -1,7 +1,7 @@
 extends Area3D
 @export var mesh : MeshInstance3D
 @export var collisonShape : CollisionShape3D
-var damageAmount = 1
+var damageAmount = 2
 var counter = 0
 func _process(delta: float) -> void:
 	counter+=delta
@@ -14,6 +14,6 @@ func changeHeight(height : float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Enemy"):
 		
-		body.DealDamage(damageAmount*clampf(2.5-counter*2,1,2.5))
+		body.DealDamage(damageAmount*clampf(2.5-counter*1,2,2.5))
 		print(damageAmount)
 	pass # Replace with function body.

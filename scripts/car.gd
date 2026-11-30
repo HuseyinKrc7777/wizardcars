@@ -25,6 +25,8 @@ var BaseDamage = 100
 @export var healthLabel : Label
 @export var xpLabel : Label
 @export var selectScreen : Control
+@export var Menu : Control
+
 
 func _ready() -> void:
 	if not shifter.is_node_ready():
@@ -36,31 +38,37 @@ func _ready() -> void:
 	print(fuelPosition)
 	Ram.Player = self
 	pass
-
+var maxspeedcounter = 0
 func _physics_process(delta: float) -> void:
 	var gear = shifter.CurrentGear
 	var movement = Input.get_axis("left","right")
 	var forward := -global_transform.basis.z
 	var value = acceleration
-	if linear_velocity.length() > 20:
+	if linear_velocity.length() > 17:
 		Ram.show()
+		Ram.isenabled = true
 		Ram.process_mode=Node.PROCESS_MODE_ALWAYS
 	else:
 		Ram.hide()
+		Ram.isenabled = false
 		Ram.process_mode=Node.PROCESS_MODE_DISABLED
 	if linear_velocity.length() > 1:
-		if(audioPlayer.pitch_scale < 1 + (1-gear/10)*1.3):
+		if(audioPlayer.pitch_scale < 1 + (1-gear/10)*2):
 			audioPlayer.pitch_scale+=delta
 	else:
 		if(audioPlayer.pitch_scale>0.5):
 			audioPlayer.pitch_scale -= delta*3
 		
-	if  gear != gears.Reverse and gear != gears.Neutral and linear_velocity.length() >= (gear-1)*2 and linear_velocity.length() < (gear+1)*3 :
+	if  gear != gears.Reverse and gear != gears.Neutral and linear_velocity.length() >= (gear-1)*2 and linear_velocity.length() < (gear+1)*3 + maxspeedcounter :
 		apply_force(forward * value,forward)
 	elif gear == gears.Reverse and linear_velocity.length() < 7: 
 		apply_force(forward * value*-1,forward*-1)
 		audioPlayer.pitch_scale+=delta
+	elif gear == gears.Sixth and linear_velocity.length() > 17:
+		maxspeedcounter+=delta
+		pass
 	else:
+		maxspeedcounter = 0
 		if audioPlayer.pitch_scale > 0.5:
 			audioPlayer.pitch_scale-=delta
 		
@@ -83,7 +91,7 @@ func _physics_process(delta: float) -> void:
 
 func jump() -> void:
 	pass
-	#apply_impulse(global_basis.y * 15)
+	#apply_impulse(global_basis.y * 17)
 	
 
 var prepos : Vector3 
@@ -118,10 +126,14 @@ func addXp(value)->void:
 func DealDamage(damage):
 	health-=damage
 	healthLabel.text = "fuel = %d"%health
-
+	healthLabel.label_settings.font_color.g = health-100
+	if(health<0):
+		Menu.dead = true
 func Heal(damage):
 	health+=damage
 	healthLabel.text = "fuel = %d"%health
+	healthLabel.label_settings.font_color.g = health-100
+	
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("Enemy"):
@@ -130,7 +142,9 @@ func _on_body_entered(body: Node) -> void:
 		var recievedDamage = clamp(body.DealDamage(damage) - Defense,0,99)
 		DealDamage(recievedDamage)
 	if body.is_in_group("GasCanister"):
-		health+=200
+		var dir = global_basis.z*-1
+		apply_impulse(dir*20,dir)
+		health+=125
 		body.queue_free()
 		var angle = randi_range(0,360)
 		var randomDirection = Vector3.RIGHT.rotated(Vector3.UP, angle)
