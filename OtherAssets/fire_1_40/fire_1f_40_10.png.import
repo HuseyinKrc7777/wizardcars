@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cowp6svnpusom"
 path.s3tc="res://.godot/imported/fire_1f_40_10.png-ba69ac67e883932c312c01b7f2db050e.s3tc.ctex"
+path.etc2="res://.godot/imported/fire_1f_40_10.png-ba69ac67e883932c312c01b7f2db050e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://OtherAssets/fire_1_40/fire_1f_40_10.png"
-dest_files=["res://.godot/imported/fire_1f_40_10.png-ba69ac67e883932c312c01b7f2db050e.s3tc.ctex"]
+dest_files=["res://.godot/imported/fire_1f_40_10.png-ba69ac67e883932c312c01b7f2db050e.s3tc.ctex", "res://.godot/imported/fire_1f_40_10.png-ba69ac67e883932c312c01b7f2db050e.etc2.ctex"]
 
 [params]
 

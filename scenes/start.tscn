@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://blgfbuhqhsc4o"]
 
 [ext_resource type="Script" uid="uid://dcg4xglhtdj55" path="res://scenes/start.gd" id="1_bodal"]
-[ext_resource type="Script" uid="uid://dbljgsj7ag7pc" path="res://scenes/label_3d.gd" id="1_jaeev"]
+[ext_resource type="Script" uid="uid://dbljgsj7ag7pc" path="res://scenes/spin.gd" id="1_jaeev"]
 [ext_resource type="PackedScene" uid="uid://jraqa3k5yyme" path="res://scenes/animated_sprite_3d.tscn" id="2_u80x2"]
 [ext_resource type="PackedScene" uid="uid://buw5pawcowcek" path="res://OtherAssets/MedievalTown/town1.tscn" id="4_kdmts"]
 

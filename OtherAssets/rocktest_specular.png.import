@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://q6pdwnii2pna"
 path.s3tc="res://.godot/imported/rocktest_specular.png-ae23d79541069473ef977b839378a96f.s3tc.ctex"
+path.etc2="res://.godot/imported/rocktest_specular.png-ae23d79541069473ef977b839378a96f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://OtherAssets/rocktest_specular.png"
-dest_files=["res://.godot/imported/rocktest_specular.png-ae23d79541069473ef977b839378a96f.s3tc.ctex"]
+dest_files=["res://.godot/imported/rocktest_specular.png-ae23d79541069473ef977b839378a96f.s3tc.ctex", "res://.godot/imported/rocktest_specular.png-ae23d79541069473ef977b839378a96f.etc2.ctex"]
 
 [params]
 

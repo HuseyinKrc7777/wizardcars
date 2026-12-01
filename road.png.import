@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://hp5qw8uso665"
 path.s3tc="res://.godot/imported/road.png-cf95628dbb6091550fdfd7f9754b0ff4.s3tc.ctex"
+path.etc2="res://.godot/imported/road.png-cf95628dbb6091550fdfd7f9754b0ff4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://road.png"
-dest_files=["res://.godot/imported/road.png-cf95628dbb6091550fdfd7f9754b0ff4.s3tc.ctex"]
+dest_files=["res://.godot/imported/road.png-cf95628dbb6091550fdfd7f9754b0ff4.s3tc.ctex", "res://.godot/imported/road.png-cf95628dbb6091550fdfd7f9754b0ff4.etc2.ctex"]
 
 [params]
 

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bby67o00hialf"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_56xj7"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_56xj7"]
+top_radius = 0.35839844
+bottom_radius = 0.35839844
+
+[node name="Arrow" type="Node3D" unique_id=1098718320]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1574979295]
+transform = Transform3D(0.4, 0, 0, 0, -1.7484556e-08, 0.4, 0, -0.4, -1.7484556e-08, 0, 0, -2.1224253)
+mesh = SubResource("PrismMesh_56xj7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=208912141]
+transform = Transform3D(0.4, 0, 0, 0, -1.7484556e-08, 0.4, 0, -0.4, -1.7484556e-08, 0, 0.027892709, -1.6302041)
+mesh = SubResource("CylinderMesh_56xj7")

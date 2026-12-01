@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://n54nnjajdak"
 path.s3tc="res://.godot/imported/Black.png-10d6408bff28bc8d2b75e0a35bb70cc8.s3tc.ctex"
+path.etc2="res://.godot/imported/Black.png-10d6408bff28bc8d2b75e0a35bb70cc8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://OtherAssets/American Muscle 01/Black.png"
-dest_files=["res://.godot/imported/Black.png-10d6408bff28bc8d2b75e0a35bb70cc8.s3tc.ctex"]
+dest_files=["res://.godot/imported/Black.png-10d6408bff28bc8d2b75e0a35bb70cc8.s3tc.ctex", "res://.godot/imported/Black.png-10d6408bff28bc8d2b75e0a35bb70cc8.etc2.ctex"]
 
 [params]
 

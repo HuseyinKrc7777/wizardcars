@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://csnrepqwfduep"
 path.s3tc="res://.godot/imported/cap.jpg-ce4a1d6a454d9c492c573fe03b7c4001.s3tc.ctex"
+path.etc2="res://.godot/imported/cap.jpg-ce4a1d6a454d9c492c573fe03b7c4001.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://OtherAssets/hat/cap.jpg"
-dest_files=["res://.godot/imported/cap.jpg-ce4a1d6a454d9c492c573fe03b7c4001.s3tc.ctex"]
+dest_files=["res://.godot/imported/cap.jpg-ce4a1d6a454d9c492c573fe03b7c4001.s3tc.ctex", "res://.godot/imported/cap.jpg-ce4a1d6a454d9c492c573fe03b7c4001.etc2.ctex"]
 
 [params]
 

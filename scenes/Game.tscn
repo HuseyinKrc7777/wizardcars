@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://s7ymc3cqijjt" path="res://scenes/selectcontroller.gd" id="7_400sg"]
 [ext_resource type="Script" uid="uid://clcslgvjf42et" path="res://scenes/virtual_joystick.gd" id="7_mcffj"]
 [ext_resource type="Script" uid="uid://diap4xbkmit0b" path="res://scenes/obstacle_controller.gd" id="8_400sg"]
-[ext_resource type="Script" uid="uid://dbljgsj7ag7pc" path="res://scenes/label_3d.gd" id="9_g4kob"]
+[ext_resource type="Script" uid="uid://dbljgsj7ag7pc" path="res://scenes/spin.gd" id="9_g4kob"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4xowi"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -24,12 +24,21 @@ sky_material = SubResource("ProceduralSkyMaterial_4xowi")
 background_mode = 2
 sky = SubResource("Sky_a202f")
 
+[sub_resource type="LabelSettings" id="LabelSettings_lx3re"]
+font_size = 39
+font_color = Color(1, 1, 1, 0.78431374)
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_7vnv7"]
 font_size = 32
 
 [sub_resource type="LabelSettings" id="LabelSettings_400sg"]
 font_size = 40
 font_color = Color(0.2784314, 1, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_56xj7"]
+font_color = Color(1, 1, 1, 0.40392157)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aug50"]
 size = Vector3(200, 0.2, 200)
@@ -84,6 +93,29 @@ text = "Back To Menu"
 process_mode = 3
 stream = ExtResource("2_3xj3m")
 
+[node name="Label" type="Label" parent="Menu" unique_id=1112546137]
+z_index = -5
+layout_mode = 0
+offset_left = 70.0
+offset_top = 190.0
+offset_right = 1803.0
+offset_bottom = 871.0
+text = "Mouse movement -> shift stick movement
+shift from one gear to the next one ,try going diagonal when shifting to another line of gears
+A - D key presses -> steering 
+shift to first gear to start moving
+try drifting
+fire trail damages others
+going fast enough catches you on fire which deals massive damage whom you crash into
+Follow the arrow to the next fuel
+dodge what you think damages you
+defeat enemies to make it easier to dodge
+survive as long as you can
+Have fun!"
+label_settings = SubResource("LabelSettings_lx3re")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1479896986]
 transform = Transform3D(1, 0, 0, 0, 0.53582674, 0.8443279, 0, -0.8443279, 0.53582674, 0, 12.811, 12.414)
 fov = 83.3
@@ -105,6 +137,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7702658, 0)
 no_depth_test = true
 fixed_size = true
 text = "Paused"
+font_size = 72
 uppercase = true
 script = ExtResource("9_g4kob")
 
@@ -193,6 +226,21 @@ offset_top = 28.0
 offset_right = 224.0
 offset_bottom = 97.0
 text = "pause"
+
+[node name="Label" type="Label" parent="HUD" unique_id=676688987]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.99600005
+anchor_bottom = 12.191001
+offset_left = 754.0
+offset_top = -2.0
+offset_right = -668.31604
+offset_bottom = -940.97705
+text = "press \"space\" to Pause
+press \"space\" again to unPause"
+label_settings = SubResource("LabelSettings_56xj7")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TimeCounter" type="Node" parent="." unique_id=417516990 node_paths=PackedStringArray("timeLabel")]
 script = ExtResource("5_s0nni")
@@ -298,9 +346,10 @@ anchors_preset = -1
 anchor_top = 0.162
 anchor_right = 0.99600005
 anchor_bottom = 0.96000004
-offset_top = -0.9600067
-offset_right = 13.679932
-offset_bottom = -625.80005
+offset_left = -43.0
+offset_top = 101.03999
+offset_right = -29.320068
+offset_bottom = -523.80005
 mouse_filter = 2
 alignment = 1
 script = ExtResource("7_400sg")

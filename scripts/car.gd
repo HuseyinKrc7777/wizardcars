@@ -11,7 +11,7 @@ var fuelPosition = Vector3(999,0,99)
 
 enum gears{Neutral,First,Second,Third,Fourth,Fifth,Sixth,Reverse}
 
-var health :float = 200
+var health :float = 300
 var contactDamageVelocityMultiplier = 1.5
 var baseContactDamage = 2
 var Defense = 2
@@ -144,11 +144,11 @@ func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("GasCanister"):
 		var dir = global_basis.z*-1
 		apply_impulse(dir*20,dir)
-		health+=125
+		health+=200
 		body.queue_free()
 		var angle = randi_range(0,360)
 		var randomDirection = Vector3.RIGHT.rotated(Vector3.UP, angle)
-		fuelPosition = global_position+linear_velocity*5 + randomDirection * minf(5000,(500.0 + minf(TimeCounter.time,TimeCounter.time*TimeCounter.time/60)))
+		fuelPosition = global_position+linear_velocity*5 + randomDirection * minf(2500,(500.0 + minf(TimeCounter.time,TimeCounter.time*TimeCounter.time/180)))
 	var is_on_layer_2 = (body.collision_layer & (1 << 1)) != 0
 	if(is_on_layer_2):
 		var dir = global_position.direction_to(body.global_position)

@@ -16,7 +16,7 @@ func _ready() -> void:
 	basicEnemy = preload("res://Enemies/basic_enemy.tscn")
 	laserEnemy = preload("res://Enemies/basic_enemy_laser.tscn")
 	fireballEnemy = preload("res://Enemies/basic_enemy_fireball.tscn")
-	spawnEnemy(basicEnemy,2)
+	spawnEnemy(basicEnemy,1)
 	enemies = [basicEnemy,laserEnemy,fireballEnemy]
 	
 	pass
@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 	if(timer > enemySpawnTime):
 		var number = clampi(1,TimeCounter.time/120,4)
 		if(EnemyCount==1):
-			number += 2
+			number += 1
 		if EnemyCount < 40:
 			spawnEnemy(enemies[enemytypecounter],number)
 		EnemyCount+=number

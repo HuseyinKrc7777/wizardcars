@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj7dyinq6q80j"
 path.s3tc="res://.godot/imported/GasCan_Metallic.png-c559afec241765804652b5334f482586.s3tc.ctex"
+path.etc2="res://.godot/imported/GasCan_Metallic.png-c559afec241765804652b5334f482586.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://OtherAssets/Gas_can/GasCan_Metallic.png"
-dest_files=["res://.godot/imported/GasCan_Metallic.png-c559afec241765804652b5334f482586.s3tc.ctex"]
+dest_files=["res://.godot/imported/GasCan_Metallic.png-c559afec241765804652b5334f482586.s3tc.ctex", "res://.godot/imported/GasCan_Metallic.png-c559afec241765804652b5334f482586.etc2.ctex"]
 
 [params]
 
